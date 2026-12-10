@@ -72,15 +72,7 @@ defmodule ExIpfs.Ping do
         {:noreply, state}
 
       {:trailers, trailers} ->
-        case find_stream_error(trailers) do
-          nil ->
-            Logger.info("Trailers: #{inspect(trailers)}")
-            {:noreply, state}
-
-          stream_error ->
-            Logger.error("Ping stream trailer error: #{stream_error}")
-            {:stop, {:stream_error, stream_error}, state}
-        end
+        handle_trailers(trailers, state)
 
       :done ->
         {:stop, :normal, state}
@@ -103,6 +95,18 @@ defmodule ExIpfs.Ping do
         )
 
         {:noreply, state}
+    end
+  end
+
+  defp handle_trailers(trailers, state) do
+    case find_stream_error(trailers) do
+      nil ->
+        Logger.info("Trailers: #{inspect(trailers)}")
+        {:noreply, state}
+
+      stream_error ->
+        Logger.error("Ping stream trailer error: #{stream_error}")
+        {:stop, {:stream_error, stream_error}, state}
     end
   end
 
