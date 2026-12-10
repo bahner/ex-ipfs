@@ -1,7 +1,16 @@
 defmodule ExIpfs do
   @moduledoc """
   Core commands and types for ExIpfs.
-  In order for this module to work you need to have an IPFS daemon running. See README.md for details.
+
+  In order for this module to work you need to have an IPFS daemon running.
+  See README.md for details.
+
+  ## Requirements
+
+  * Erlang/OTP 27 or later
+  * A running Kubo IPFS daemon
+
+  If you are on Erlang/OTP 25 or 26, use a previously published ExIpfs release.
 
         ## Examples
 

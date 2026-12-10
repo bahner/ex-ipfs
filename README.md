@@ -25,6 +25,13 @@ More modules are under way. The following are implemented:
 
 ## Requirements
 
+ExIpfs requires **Erlang/OTP 27 or later**. The requirement is enforced in
+`mix.exs`, so older OTP releases fail with a clear error when the project is
+loaded.
+
+If you are on Erlang/OTP 25 or 26, use a previously published ExIpfs release
+that supports your OTP version.
+
 Minimum requirements:
 
 * Elixir `~> 1.18` (see `mix.exs`)

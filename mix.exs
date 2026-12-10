@@ -1,3 +1,9 @@
+# The cowlib version pulled in by the test-only bypass dependency uses
+# the `maybe` expression, which requires Erlang/OTP 27 or later.
+if String.to_integer(System.otp_release()) < 27 do
+  Mix.raise("ex_ipfs requires Erlang/OTP 27 or later, got #{System.otp_release()}")
+end
+
 defmodule ExIpfs.Mixfile do
   @moduledoc false
   use Mix.Project
@@ -13,6 +19,10 @@ defmodule ExIpfs.Mixfile do
       package: package(),
       description: description(),
       source_url: "https://github.com/bahner/ex-ipfs.git",
+      docs: [
+        main: "readme",
+        extras: ["README.md"]
+      ],
       test_coverage: [tool: ExCoveralls],
       preferred_cli_env: [
         coveralls: :test,
