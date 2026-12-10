@@ -20,24 +20,19 @@ jobs:
   test-matrix:
     name: Elixir ${{matrix.elixir}} / OTP ${{matrix.otp}}
     # Pin the runner instead of using ubuntu-latest: setup-beam resolves OTP
-    # builds per Ubuntu release from builds.hex.pm, and OTP 25 has no builds
-    # for ubuntu-26.04 (which ubuntu-latest currently maps to).
+    # builds per Ubuntu release from builds.hex.pm, and older OTP versions are
+    # not built for newer Ubuntu releases.
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: true
       matrix:
         include:
-          # Elixir 1.18 supports OTP 25-27
-          - elixir: "1.18.3"
-            otp: "25"
-          - elixir: "1.18.3"
-            otp: "26"
+          # Elixir 1.18 supports OTP 25-27, but cowlib 2.23 (used by the
+          # test-only bypass dependency) requires OTP 27+.
           - elixir: "1.18.3"
             otp: "27"
 
           # Elixir 1.19 supports OTP 26-28
-          - elixir: "1.19.5"
-            otp: "26"
           - elixir: "1.19.5"
             otp: "27"
           - elixir: "1.19.5"

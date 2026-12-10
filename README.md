@@ -28,7 +28,7 @@ More modules are under way. The following are implemented:
 Minimum requirements:
 
 * Elixir `~> 1.18` (see `mix.exs`)
-* Erlang/OTP `>= 25`
+* Erlang/OTP `>= 27`
 * A running Kubo daemon with RPC API available (default: `http://127.0.0.1:5001/api/v0`)
 
 Optional (for local daemon/testing):
